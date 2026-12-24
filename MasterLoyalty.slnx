@@ -1,2 +1,11 @@
 <Solution>
+  <Folder Name="/Business/">
+    <Project Path="Business/MasterLoyalty.Business.csproj" />
+  </Folder>
+  <Folder Name="/Data/">
+    <Project Path="Data/MasterLoyalty.Data.csproj" />
+  </Folder>
+  <Folder Name="/Entitys/">
+    <Project Path="Entitys/MasterLoyalty.Entitys.csproj" />
+  </Folder>
 </Solution>
