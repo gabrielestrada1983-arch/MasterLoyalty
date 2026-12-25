@@ -480,3 +480,13 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+# Configuración local y secretos
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/secrets.json
+*.local.json
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/

@@ -44,3 +44,17 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+# Configuración local y secretos
+**/appsettings.Development.json
+**/appsettings.Local.json
+secrets.json
+.env.*
+!.env.example
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Archivos locales de desarrollo
+*.local.json

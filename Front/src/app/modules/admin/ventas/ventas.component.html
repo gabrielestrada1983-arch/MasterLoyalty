@@ -1,0 +1,118 @@
+<div class="ventas-container">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">ML</span>
+      <span>MasterLoyalty</span>
+    </div>
+
+    <button routerLink="/admin" class="btn-volver">Volver al panel</button>
+  </header>
+
+  <main class="content">
+    <section class="page-header">
+      <h1>Historial de ventas</h1>
+      <p>Consulta las compras realizadas por tus clientes.</p>
+    </section>
+
+    <div class="alert error" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <section class="summary-cards">
+      <article class="summary-card">
+        <div class="summary-icon blue">$</div>
+        <div>
+          <span>Ingresos acumulados</span>
+          <h2>{{ totalIngresos | currency: "MXN" : "symbol" : "1.2-2" }}</h2>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon green">V</div>
+        <div>
+          <span>Operaciones de venta</span>
+          <h2>{{ totalOperaciones }}</h2>
+        </div>
+      </article>
+
+      <article class="summary-card">
+        <div class="summary-icon orange">A</div>
+        <div>
+          <span>Artículos vendidos</span>
+          <h2>{{ totalArticulos }}</h2>
+        </div>
+      </article>
+    </section>
+
+    <section class="table-section">
+      <div class="table-header">
+        <h2>Compras registradas</h2>
+
+        <button
+          class="btn-refresh"
+          type="button"
+          (click)="cargarVentas()"
+          [disabled]="cargando"
+        >
+          Actualizar
+        </button>
+      </div>
+
+      <div class="loading" *ngIf="cargando">
+        Cargando historial de ventas...
+      </div>
+
+      <div class="table-responsive" *ngIf="!cargando">
+        <table>
+          <thead>
+            <tr>
+              <th>Venta</th>
+              <th>Fecha</th>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Artículo</th>
+              <th>Sucursal</th>
+              <th>Cantidad</th>
+              <th>Precio unitario</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let venta of ventas">
+              <td>#{{ venta.ventaId }}</td>
+
+              <td>{{ venta.fecha | date: "dd/MM/yyyy HH:mm" }}</td>
+
+              <td>{{ venta.nombreCliente }}</td>
+
+              <td>{{ venta.correoCliente }}</td>
+
+              <td>
+                <strong>{{ venta.codigoArticulo }}</strong>
+                <small>{{ venta.descripcionArticulo }}</small>
+              </td>
+              <td>{{ venta.sucursal || 'No identificada (histórica)' }}</td>
+
+              <td>{{ venta.cantidad }}</td>
+
+              <td>
+                {{
+                  venta.precioUnitario | currency: "MXN" : "symbol" : "1.2-2"
+                }}
+              </td>
+
+              <td class="total">
+                {{ venta.total | currency: "MXN" : "symbol" : "1.2-2" }}
+              </td>
+            </tr>
+
+            <tr *ngIf="ventas.length === 0">
+              <td colspan="8" class="empty">No hay ventas registradas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

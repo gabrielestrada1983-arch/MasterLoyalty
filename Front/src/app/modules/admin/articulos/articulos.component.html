@@ -1,0 +1,241 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <div class="marca">
+      <span class="logo">ML</span>
+      <h2>MasterLoyalty</h2>
+    </div>
+
+    <button class="btn-volver" routerLink="/admin">Volver al panel</button>
+  </header>
+
+  <main class="admin-contenido">
+    <section class="titulo">
+      <h1>Administración de artículos</h1>
+      <p>Gestiona tu catálogo y las existencias por sucursal.</p>
+    </section>
+
+    <div *ngIf="mensaje" class="alerta exito">
+      {{ mensaje }}
+    </div>
+
+    <div *ngIf="error" class="alerta error">
+      {{ error }}
+    </div>
+
+    <!-- FORMULARIO DE ARTÍCULOS -->
+
+    <section class="formulario">
+      <h2>
+        {{ modoEdicion ? "Editar artículo" : "Registrar nuevo artículo" }}
+      </h2>
+
+      <form (ngSubmit)="guardarArticulo()" #articuloForm="ngForm">
+        <div class="campo">
+          <label for="codigo">Código</label>
+          <input
+            id="codigo"
+            type="text"
+            name="codigo"
+            [(ngModel)]="articulo.codigo"
+            required
+            maxlength="50"
+            placeholder="Ej. ART-002"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción</label>
+          <input
+            id="descripcion"
+            type="text"
+            name="descripcion"
+            [(ngModel)]="articulo.descripcion"
+            required
+            maxlength="200"
+            placeholder="Descripción del artículo"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="precio">Precio</label>
+          <input
+            id="precio"
+            type="number"
+            name="precio"
+            [(ngModel)]="articulo.precio"
+            required
+            min="0.01"
+            step="0.01"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="imagen">URL de imagen (opcional)</label>
+          <input
+            id="imagen"
+            type="text"
+            name="imagen"
+            [(ngModel)]="articulo.imagen"
+            maxlength="500"
+            placeholder="https://..."
+          />
+        </div>
+
+        <div class="campo">
+          <label for="stock">Stock global</label>
+          <input
+            id="stock"
+            type="number"
+            name="stock"
+            [(ngModel)]="articulo.stock"
+            required
+            min="0"
+            step="1"
+          />
+        </div>
+
+        <div class="acciones">
+          <button
+            type="submit"
+            class="btn-guardar"
+            [disabled]="!articuloForm.valid || guardando"
+          >
+            {{
+              guardando
+                ? "Guardando..."
+                : modoEdicion
+                  ? "Actualizar artículo"
+                  : "Guardar artículo"
+            }}
+          </button>
+
+          <button
+            *ngIf="modoEdicion"
+            type="button"
+            class="btn-cancelar"
+            (click)="cancelarEdicion()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLA DE ARTÍCULOS -->
+
+    <section class="tabla-contenedor">
+      <h2>Artículos registrados</h2>
+
+      <div *ngIf="cargando" class="mensaje">Cargando artículos...</div>
+
+      <table *ngIf="!cargando && articulos.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Código</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Stock global</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of articulos">
+            <td>{{ item.articuloId }}</td>
+            <td>{{ item.codigo }}</td>
+            <td>{{ item.descripcion }}</td>
+            <td>{{ item.precio | currency: "MXN" : "symbol" : "1.2-2" }}</td>
+            <td>{{ item.stock }}</td>
+
+            <td class="acciones-tabla">
+              <button class="btn-editar" (click)="editarArticulo(item)">
+                Editar
+              </button>
+
+              <button
+                class="btn-inventario"
+                (click)="consultarInventario(item)"
+              >
+                Inventario
+              </button>
+
+              <button class="btn-eliminar" (click)="eliminarArticulo(item)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!cargando && articulos.length === 0" class="mensaje">
+        No hay artículos registrados.
+      </div>
+    </section>
+
+    <!-- INVENTARIO POR SUCURSAL -->
+
+    <section
+      class="inventario-contenedor"
+      *ngIf="articuloSeleccionado !== null"
+    >
+      <h2>Inventario por sucursal</h2>
+
+      <div class="campo">
+        <label for="tienda">Sucursal</label>
+
+        <select
+          id="tienda"
+          name="tienda"
+          [(ngModel)]="tiendaSeleccionada"
+          (ngModelChange)="consultarInventarioPorId()"
+        >
+          <option [ngValue]="0">Selecciona una sucursal</option>
+
+          <option *ngFor="let tienda of tiendas" [ngValue]="tienda.tiendaId">
+            {{ tienda.sucursal }}
+          </option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="stockSucursal">Existencias</label>
+
+        <input
+          id="stockSucursal"
+          type="number"
+          name="stockSucursal"
+          [(ngModel)]="stockAsignado"
+          min="0"
+          step="1"
+        />
+      </div>
+
+      <button class="btn-guardar" type="button" (click)="asignarInventario()">
+        Actualizar inventario
+      </button>
+
+      <table *ngIf="inventario.length > 0">
+        <thead>
+          <tr>
+            <th>Sucursal</th>
+            <th>Existencias</th>
+            <th>Última actualización</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let registro of inventario">
+            <td>{{ registro.sucursal }}</td>
+            <td>{{ registro.stock }}</td>
+            <td>{{ registro.fecha | date: "dd/MM/yyyy HH:mm" }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="inventario.length === 0" class="mensaje">
+        No hay inventario registrado para este artículo.
+      </div>
+    </section>
+  </main>
+</div>

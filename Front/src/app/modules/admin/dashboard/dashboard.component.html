@@ -1,0 +1,58 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">ML</span>
+      <span>MasterLoyalty</span>
+    </div>
+
+    <div class="user-info">
+      <span>Administrador</span>
+      <button (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="welcome">
+      <h1>Panel administrativo</h1>
+      <p>Bienvenido a MasterLoyalty. Administra tu operación desde aquí.</p>
+    </section>
+
+    <section class="cards">
+      <article class="card" routerLink="/admin/tiendas" style="cursor: pointer">
+        <div class="card-icon blue">T</div>
+        <h3>Tiendas</h3>
+        <p>Administra tus sucursales.</p>
+        <span>Gestión de tiendas →</span>
+      </article>
+
+      <article
+        class="card"
+        routerLink="/admin/articulos"
+        style="cursor: pointer"
+      >
+        <div class="card-icon green">A</div>
+        <h3>Artículos</h3>
+        <p>Administra tu catálogo.</p>
+        <span>Gestión de artículos →</span>
+      </article>
+
+      <article
+        class="card"
+        routerLink="/admin/clientes"
+        style="cursor: pointer"
+      >
+        <div class="card-icon orange">C</div>
+        <h3>Clientes</h3>
+        <p>Consulta tus clientes registrados.</p>
+        <span>Gestión de clientes →</span>
+      </article>
+
+      <article class="card" routerLink="/admin/ventas" style="cursor: pointer">
+        <div class="card-icon purple">V</div>
+        <h3>Ventas</h3>
+        <p>Consulta las compras realizadas.</p>
+        <span>Historial de ventas →</span>
+      </article>
+    </section>
+  </main>
+</div>

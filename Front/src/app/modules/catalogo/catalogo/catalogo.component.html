@@ -1,0 +1,104 @@
+<div class="catalogo-container">
+  <header class="catalogo-header">
+    <div class="marca">
+      <span class="logo">ML</span>
+      <h2>MasterLoyalty</h2>
+    </div>
+
+    <div class="acciones-header">
+      <button class="btn-carrito" routerLink="/carrito">
+        <span>🛒</span>
+        Mi carrito
+      </button>
+
+      <button class="btn-cerrar" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="catalogo-contenido">
+    <section class="bienvenida">
+      <h1>Catálogo de artículos</h1>
+      <p>Explora nuestros artículos y encuentra lo que necesitas.</p>
+    </section>
+
+    <section class="selector-tienda">
+      <label for="tienda">Selecciona tu sucursal:</label>
+
+      <select
+        id="tienda"
+        [(ngModel)]="tiendaIdSeleccionada"
+        (ngModelChange)="guardarTienda($event)"
+        [disabled]="cargandoTiendas || tiendas.length === 0"
+      >
+        <option [ngValue]="0" disabled>Selecciona una sucursal</option>
+
+        <option *ngFor="let tienda of tiendas" [ngValue]="tienda.tiendaId">
+          {{ tienda.sucursal }} - {{ tienda.direccion }}
+        </option>
+      </select>
+
+      <p *ngIf="cargandoTiendas">Cargando sucursales...</p>
+
+      <p *ngIf="!cargandoTiendas && tiendas.length === 0">
+        No hay sucursales disponibles.
+      </p>
+    </section>
+
+    <div *ngIf="mensaje" class="mensaje exito">
+      {{ mensaje }}
+    </div>
+
+    <div *ngIf="error" class="mensaje error">
+      {{ error }}
+    </div>
+
+    <div *ngIf="cargando" class="mensaje">Cargando artículos...</div>
+
+    <div *ngIf="!cargando && !error && articulos.length === 0" class="mensaje">
+      No hay artículos disponibles.
+    </div>
+
+    <section class="productos" *ngIf="!cargando && articulos.length > 0">
+      <article class="producto" *ngFor="let articulo of articulos">
+        <div class="producto-imagen">
+          <img
+            *ngIf="articulo.imagen"
+            [src]="articulo.imagen"
+            [alt]="articulo.descripcion"
+          />
+
+          <span *ngIf="!articulo.imagen">ML</span>
+        </div>
+
+        <div class="producto-info">
+          <span class="codigo">
+            {{ articulo.codigo }}
+          </span>
+
+          <h3>{{ articulo.descripcion }}</h3>
+
+          <p class="precio">
+            {{ articulo.precio | currency: "MXN" : "symbol-narrow" : "1.2-2" }}
+          </p>
+
+          <p class="stock">Existencias: {{ articulo.stock }}</p>
+
+          <button
+            class="btn-agregar"
+            [disabled]="
+              tiendaIdSeleccionada <= 0 ||
+              articuloAgregando === articulo.articuloId
+            "
+            (click)="agregarAlCarrito(articulo)"
+          >
+            {{
+              articuloAgregando === articulo.articuloId
+                ? "Agregando..."
+                : "Agregar al carrito"
+            }}
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>

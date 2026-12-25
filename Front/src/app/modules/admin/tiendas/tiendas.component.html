@@ -1,0 +1,127 @@
+<div class="admin-container">
+  <header class="admin-header">
+    <div class="marca">
+      <span class="logo">ML</span>
+      <h2>MasterLoyalty</h2>
+    </div>
+
+    <button class="btn-volver" routerLink="/admin">Volver al panel</button>
+  </header>
+
+  <main class="admin-contenido">
+    <section class="titulo">
+      <h1>Administración de tiendas</h1>
+      <p>Gestiona las sucursales de tu empresa.</p>
+    </section>
+
+    <div *ngIf="mensaje" class="alerta exito">
+      {{ mensaje }}
+    </div>
+
+    <div *ngIf="error" class="alerta error">
+      {{ error }}
+    </div>
+
+    <section class="formulario">
+      <h2>
+        {{ modoEdicion ? "Editar sucursal" : "Registrar nueva sucursal" }}
+      </h2>
+
+      <form (ngSubmit)="guardarTienda()" #tiendaForm="ngForm">
+        <div class="campo">
+          <label for="sucursal">Nombre de la sucursal</label>
+
+          <input
+            id="sucursal"
+            type="text"
+            name="sucursal"
+            [(ngModel)]="tienda.sucursal"
+            required
+            maxlength="100"
+            placeholder="Ej. Sucursal Centro"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="direccion">Dirección</label>
+
+          <input
+            id="direccion"
+            type="text"
+            name="direccion"
+            [(ngModel)]="tienda.direccion"
+            required
+            maxlength="200"
+            placeholder="Dirección de la sucursal"
+          />
+        </div>
+
+        <div class="acciones">
+          <button
+            type="submit"
+            class="btn-guardar"
+            [disabled]="!tiendaForm.valid || guardando"
+          >
+            {{
+              guardando
+                ? "Guardando..."
+                : modoEdicion
+                  ? "Actualizar sucursal"
+                  : "Guardar sucursal"
+            }}
+          </button>
+
+          <button
+            *ngIf="modoEdicion"
+            type="button"
+            class="btn-cancelar"
+            (click)="cancelarEdicion()"
+          >
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <section class="tabla-contenedor">
+      <h2>Sucursales registradas</h2>
+
+      <div *ngIf="cargando" class="mensaje">Cargando sucursales...</div>
+
+      <table *ngIf="!cargando && tiendas.length > 0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Sucursal</th>
+            <th>Dirección</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let item of tiendas">
+            <td>{{ item.tiendaId }}</td>
+
+            <td>{{ item.sucursal }}</td>
+
+            <td>{{ item.direccion }}</td>
+
+            <td class="acciones-tabla">
+              <button class="btn-editar" (click)="editarTienda(item)">
+                Editar
+              </button>
+
+              <button class="btn-eliminar" (click)="eliminarTienda(item)">
+                Eliminar
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!cargando && tiendas.length === 0" class="mensaje">
+        No hay sucursales registradas.
+      </div>
+    </section>
+  </main>
+</div>

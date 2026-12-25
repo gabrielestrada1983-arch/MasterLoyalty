@@ -1,0 +1,48 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-icon">ML</div>
+      <h1>MasterLoyalty</h1>
+      <p>Bienvenido a nuestra plataforma</p>
+    </div>
+
+    <form (ngSubmit)="iniciarSesion()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo"
+          [(ngModel)]="correo"
+          placeholder="usuario@correo.com"
+          required
+          email
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Ingresa tu contraseña"
+          required
+        />
+      </div>
+
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <button type="submit" [disabled]="cargando || loginForm.invalid">
+        {{ cargando ? "Iniciando sesión..." : "Iniciar sesión" }}
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>MasterLoyalty © 2026</p>
+    </div>
+  </div>
+</div>

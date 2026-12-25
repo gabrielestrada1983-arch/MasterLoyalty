@@ -1,0 +1,112 @@
+<div class="carrito-container">
+  <header class="carrito-header">
+    <div class="marca">
+      <span class="logo">ML</span>
+      <h2>MasterLoyalty</h2>
+    </div>
+
+    <button class="btn-volver" (click)="volverCatalogo()">
+      Seguir comprando
+    </button>
+  </header>
+
+  <main class="carrito-contenido">
+    <section class="bienvenida">
+      <h1>Mi carrito de compras</h1>
+      <p>Revisa tus artículos antes de finalizar tu compra.</p>
+    </section>
+
+    <div *ngIf="cargando" class="mensaje">Cargando carrito...</div>
+
+    <div *ngIf="mensaje" class="mensaje exito">
+      {{ mensaje }}
+    </div>
+
+    <div *ngIf="error" class="mensaje error">
+      {{ error }}
+    </div>
+
+    <section *ngIf="!cargando && carrito">
+      <div *ngIf="carrito.detalles.length === 0" class="carrito-vacio">
+        <h2>Tu carrito está vacío</h2>
+        <p>Explora nuestro catálogo y agrega algunos artículos.</p>
+
+        <button class="btn-comprar" (click)="volverCatalogo()">
+          Ir al catálogo
+        </button>
+      </div>
+
+      <div *ngIf="carrito.detalles.length > 0" class="carrito-panel">
+        <article
+          class="carrito-articulo"
+          *ngFor="let detalle of carrito.detalles"
+        >
+          <div class="articulo-imagen">
+            <img
+              *ngIf="detalle.imagen"
+              [src]="detalle.imagen"
+              [alt]="detalle.descripcion"
+            />
+
+            <span *ngIf="!detalle.imagen">ML</span>
+          </div>
+
+          <div class="articulo-info">
+            <span class="codigo">{{ detalle.codigo }}</span>
+
+            <h3>{{ detalle.descripcion }}</h3>
+
+            <p>Cantidad: {{ detalle.cantidad }}</p>
+
+            <p>
+              Precio unitario:
+              {{
+                detalle.precioUnitario
+                  | currency: "MXN" : "symbol-narrow" : "1.2-2"
+              }}
+            </p>
+          </div>
+
+          <div class="articulo-subtotal">
+            <strong>
+              {{
+                detalle.subtotal | currency: "MXN" : "symbol-narrow" : "1.2-2"
+              }}
+            </strong>
+
+            <button class="btn-eliminar" (click)="eliminarArticulo(detalle)">
+              Eliminar
+            </button>
+          </div>
+        </article>
+
+        <div class="resumen-compra">
+          <div class="total">
+            <span>Total de compra</span>
+
+            <strong>
+              {{ obtenerTotal() | currency: "MXN" : "symbol-narrow" : "1.2-2" }}
+            </strong>
+          </div>
+
+          <button
+            class="btn-finalizar"
+            [disabled]="procesando"
+            (click)="finalizarCompra()"
+          >
+            {{ procesando ? "Procesando compra..." : "Finalizar compra" }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div *ngIf="!cargando && !carrito && !error" class="carrito-vacio">
+      <h2>Tu carrito está vacío</h2>
+      <p>Agrega artículos desde nuestro catálogo.</p>
+
+      <button class="btn-comprar" (click)="volverCatalogo()">
+        Ir al catálogo
+      </button>
+    </div>
+  </main>
+</div>
