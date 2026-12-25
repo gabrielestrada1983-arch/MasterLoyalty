@@ -97,10 +97,20 @@ La base de datos se entrega sin registros de usuarios.
 
 Para comenzar las pruebas:
 
-1. Iniciar el backend.
-2. Iniciar el frontend.
-3. Registrar un cliente mediante el módulo de registro.
-4. Para probar las funciones administrativas, se requiere provisionar un usuario con rol Administrador y una contraseña almacenada mediante el mecanismo de hashing de ASP.NET Core (PasswordHasher). Esta operación debe realizarse de forma controlada en el entorno local. El registro público crea usuarios con rol Cliente.
+1. Iniciar el backend y el frontend.
+2. Registrar un usuario desde el formulario de registro.
+3. El sistema asignará automáticamente el rol `Cliente` y almacenará la contraseña mediante `PasswordHasher` de ASP.NET Core.
+4. Para habilitar funciones administrativas en un entorno local, se puede actualizar el rol del usuario registrado mediante SQL Server:
+
+```sql
+UPDATE dbo.Clientes
+SET Rol = 'Administrador'
+WHERE Correo = 'correo-del-administrador';
+```
+
+5. Verificar que el usuario tenga asignado el rol `Administrador` e iniciar sesión nuevamente.
+
+El registro público siempre asigna el rol `Cliente`. La asignación del rol administrativo debe realizarse únicamente por un administrador autorizado o durante la preparación controlada del entorno de evaluación.
 
 No utilizar credenciales personales ni contraseñas reales en ambientes de evaluación.
 
